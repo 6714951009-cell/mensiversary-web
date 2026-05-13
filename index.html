@@ -2,155 +2,460 @@
 <html>
 
 <head>
-    <title>Mensiversary 🩵</title>
-    <style>
 
-        body{
-            background-color: bisque;
-            text-align: center;
-            font-family: Arial;
-            margin-top: 50px;
-        }
+<title>Luxury Envelope 🩵</title>
 
-        h1{
-            color: black;
-            font-size: 45px;
-        }
+<style>
 
-        p{
-            font-size: 20px;
-        }
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .box{
-            background: white;
-            width: 500px;
+body{
 
-            margin: auto;
-            margin-top: 30px;
+    background:
+    linear-gradient(to bottom,
+    #ffd6e7,
+    #fff0f5);
 
-            padding: 30px;
+    overflow: hidden;
 
-            border-radius: 30px;
+    display: flex;
 
-            box-shadow: 0 0 20px rgba(0,0,0,0.2);
-        }
+    justify-content: center;
 
-        button{
-            background: hotpink;
-            color: white;
+    align-items: center;
 
-            border: none;
+    height: 100vh;
 
-            padding: 15px 30px;
+    font-family: Arial;
+}
 
-            font-size: 20px;
+/* ดาววิ้ง */
 
-            border-radius: 20px;
+.sparkle{
 
-            cursor: pointer;
+    position: absolute;
 
-            margin-top: 30px;
+    width: 5px;
+    height: 5px;
 
-            transition: 0.3s;
-        }
+    background: white;
 
-        /* ตอนเอาเมาส์ชี้ */
-        button:hover{
-            transform: scale(1.1);
+    border-radius: 50%;
 
-            box-shadow:
-            0 0 10px hotpink,
-            0 0 20px hotpink;
-        }
+    animation: twinkle 2s infinite;
+}
 
-        /* ตอนกด */
-        button:active{
-            transform: scale(0.95);
-        }
+@keyframes twinkle{
 
-        /* ข้อความลับ */
-        #text{
+    0%{
+        opacity: 0;
+    }
 
-            margin-top: 30px;
+    50%{
+        opacity: 1;
+    }
 
-            color: hotpink;
+    100%{
+        opacity: 0;
+    }
+}
 
-            font-size: 35px;
+/* ซองหลัก */
 
-            opacity: 0;
+.envelope{
 
-            transform: translateY(20px);
+    position: relative;
 
-            transition: 0.5s;
-        }
+    width: 420px;
+    height: 280px;
 
-        /* ตอนแสดง */
-        #text.show{
+    background:
+    linear-gradient(
+    135deg,
+    #ff8fb1,
+    #ff5c8a);
 
-            opacity: 1;
+    border-radius: 20px;
 
-            transform: translateY(0);
-        }
+    cursor: pointer;
 
-        img{
-            width: 300px;
+    box-shadow:
+    0 0 30px rgba(255,105,180,0.5),
+    0 0 60px rgba(255,105,180,0.3);
 
-            border-radius: 20px;
+    transition: 1s;
 
-            margin-top: 20px;
-        }
+    perspective: 1000px;
+}
 
-    </style>
+/* เงา */
+
+.envelope::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 20px;
+
+    background:
+    linear-gradient(
+    rgba(255,255,255,0.4),
+    transparent);
+
+}
+
+/* ฝาซอง */
+
+.flap{
+
+    position: absolute;
+
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+    linear-gradient(
+    to bottom,
+    #ff5c8a,
+    #ff2e6f);
+
+    clip-path:
+    polygon(0 0,
+    50% 55%,
+    100% 0);
+
+    transform-origin: top;
+
+    transition: 1s;
+}
+
+/* หัวใจกลาง */
+
+.heart-center{
+
+    position: absolute;
+
+    top: 110px;
+    left: 180px;
+
+    font-size: 50px;
+
+    animation:
+    pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.2);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+/* กระดาษ */
+
+.letter{
+
+    position: absolute;
+
+    width: 360px;
+    height: 520px;
+
+    background: white;
+
+    left: 30px;
+    top: 20px;
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    transform:
+    translateY(180px);
+
+    opacity: 0;
+
+    transition: 1s;
+
+    overflow: auto;
+
+    box-shadow:
+    0 0 30px rgba(0,0,0,0.2);
+}
+
+/* เปิด */
+
+.envelope.open .flap{
+
+    transform:
+    rotateX(180deg);
+}
+
+.envelope.open .letter{
+
+    transform:
+    translateY(-220px);
+
+    opacity: 1;
+}
+
+/* รูป */
+
+img{
+
+    width: 230px;
+
+    border-radius: 20px;
+
+    margin-top: 20px;
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.2);
+}
+
+/* ปุ่ม */
+
+button{
+
+    margin-top: 20px;
+
+    background:
+    linear-gradient(
+    to right,
+    hotpink,
+    deeppink);
+
+    color: white;
+
+    border: none;
+
+    padding: 15px 35px;
+
+    border-radius: 30px;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.4s;
+}
+
+button:hover{
+
+    transform: scale(1.1);
+
+    box-shadow:
+    0 0 20px hotpink,
+    0 0 50px hotpink;
+}
+
+/* ข้อความ */
+
+#secret{
+
+    margin-top: 25px;
+
+    font-size: 30px;
+
+    color: hotpink;
+
+    opacity: 0;
+
+    transform:
+    translateY(20px);
+
+    transition: 0.6s;
+}
+
+#secret.show{
+
+    opacity: 1;
+
+    transform:
+    translateY(0);
+}
+
+/* หัวใจลอย */
+
+.heart{
+
+    position: absolute;
+
+    color: hotpink;
+
+    animation:
+    float 5s linear infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100%{
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <h1>
-        Happy Mensiversary 9 Month 🩵
-    </h1>
+<!-- ซอง -->
 
-    <p>
-        มีเรื่องจะบอก
-           👇🏻
-    </p>
+<div class="envelope" onclick="openLetter()">
 
-    <div class="box">
+    <div class="flap"></div>
+
+    <div class="heart-center">
+        🩵
+    </div>
+
+    <!-- จดหมาย -->
+
+    <div class="letter">
+
+        <h1>
+            Happy Mensiversary 9 months 🩵
+        </h1>
 
         <p>
-            เบ้บค้าบขอบคุณนะครับที่เบ้บเดินทางกับเค้าตลอด 9 เดือนนะครับ
-            เค้ามีความสุขมากเลย เบ้บมีความสุขไหมที่มีเค้าอยู่ข้าง ๆ
-            ชอบไหมที่เค้าพาเที่ยว ชอบไหมที่เค้าพาไปทะเลกับภูเขา
-            ขอบคุณนะที่พาเค้าไปเที่ยวกรุงเทพ เป็นครั้งแรกที่เค้าได้เที่ยวแบบนี้กับแฟนที่เบ้บคนเเรกในชีวิตเค้าเลย
-            ขอบคุณนะที่พาเค้าไปชมเที่ยวเเต่ละที่ในกรุงเทพนะคับเเล้วเค้าอยากขอโทษเบ้บทุกๆอย่างที่เค้าทำตัวไม่น่ารักใส่เบ้บนะครับเเล้วขอโทษเรื่องที่ผ่านนะครับเเละชอบชวนเบ้บทะเลาะอยู่เรื่อยเค้าขอโทษนะคับสุดท้ายนี้เค้าอยากจะบอกว่า
-            เค้ารักเบ้บนะครับรักที่สุดเลยขอให้เราอยู่กับเบ้บนานๆไปเรื่อยๆตลอดเเบบนี้นะครับ🩵
 
+           เบ้บค้าบขอบคุณนะครับที่เบ้บเดินทางกับเค้าตลอด 9 เดือนนะครับ เค้ามีความสุขมากเลย เบ้บมีความสุขไหมที่มีเค้าอยู่ข้าง ๆ ชอบไหมที่เค้าพาเที่ยว ชอบไหมที่เค้าพาไปทะเลกับภูเขา ขอบคุณนะที่พาเค้าไปเที่ยวกรุงเทพ เป็นครั้งแรกที่เค้าได้เที่ยวแบบนี้กับแฟนที่เบ้บคนเเรกในชีวิตเค้าเลย ขอบคุณนะที่พาเค้าไปชมเที่ยวเเต่ละที่ในกรุงเทพนะคับเเล้วเค้าอยากขอโทษเบ้บทุกๆอย่างที่เค้าทำตัวไม่น่ารักใส่เบ้บนะครับเเล้วขอโทษเรื่องที่ผ่านนะครับเเละชอบชวนเบ้บทะเลาะอยู่เรื่อยเค้าขอโทษนะคับสุดท้ายนี้เค้าอยากจะบอกว่า เค้ารักเบ้บนะครับรักที่สุดเลยขอให้เราอยู่กับเบ้บนานๆไปเรื่อยๆตลอดเเบบนี้นะครับ🩵
         </p>
+
+        <!-- รูป -->
 
         <img src="images/love.jpg">
 
+        <br>
+
+        <!-- ปุ่ม -->
+
+        <button onclick="showSecret(event)">
+
+            กดตรงนี้ 👇
+
+        </button>
+
+        <!-- ข้อความ -->
+
+        <div id="secret">
+
+            เค้าจะอยู่กับเบ้บไปเรื่อย ๆ เลยนะ 🩵
+
+        </div>
+
     </div>
 
-    <button onclick="showText()">
-        กดตรงนี้🩵
-    </button>
+</div>
 
-    <div id="text">
-        เค้ารักเบ้บที่สุดเลยนะ 🩵
-    </div>
+<script>
 
-    <script>
+/* เปิดซอง */
 
-        function showText(){
+function openLetter(){
 
-            document
-            .getElementById("text")
-            .classList
-            .add("show");
+    document
+    .querySelector(".envelope")
+    .classList
+    .toggle("open");
+}
 
-        }
+/* ข้อความ */
 
-    </script>
+function showSecret(event){
+
+    event.stopPropagation();
+
+    document
+    .getElementById("secret")
+    .classList
+    .add("show");
+}
+
+/* หัวใจลอย */
+
+setInterval(createHeart,250);
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "🩵";
+
+    heart.style.left =
+    Math.random()*100+"vw";
+
+    heart.style.top = "100vh";
+
+    heart.style.fontSize =
+    Math.random()*30+20+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },5000);
+}
+
+/* ดาววิ้ง */
+
+for(let i=0;i<50;i++){
+
+    const sparkle =
+    document.createElement("div");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left =
+    Math.random()*100+"vw";
+
+    sparkle.style.top =
+    Math.random()*100+"vh";
+
+    sparkle.style.animationDelay =
+    Math.random()*2+"s";
+
+    document.body.appendChild(sparkle);
+}
+
+</script>
 
 </body>
+
 </html>
